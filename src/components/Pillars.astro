@@ -234,7 +234,6 @@ function parseRichText(raw: string) {
   }
 
   .skill-card {
-    --card-radius: 1.15rem;
     --card-border: 2px;
     position: relative;
     display: flex;
@@ -244,15 +243,11 @@ function parseRichText(raw: string) {
     margin: 0;
     padding: 0;
     border: var(--card-border) solid #fff;
-    /* Soft rounded rect — fixed radius so short cards don’t become pills. */
-    border-radius: var(--card-radius);
     background: transparent;
-    box-shadow: 0 2px 12px rgba(15, 23, 32, 0.08);
     color: #fff;
     text-align: left;
     cursor: pointer;
     font: inherit;
-    transition: box-shadow 220ms var(--ease);
     isolation: isolate;
   }
 
@@ -265,9 +260,6 @@ function parseRichText(raw: string) {
     position: absolute;
     inset: 0;
     overflow: hidden;
-    /* Inner radius must be the outer radius minus the border, or the square
-       image corners bleed past the curve. */
-    border-radius: calc(var(--card-radius) - var(--card-border));
     transform: translateZ(0);
   }
 

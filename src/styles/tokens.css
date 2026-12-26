@@ -1,23 +1,37 @@
 :root {
-  --surface: #f6f8fa;
-  --surface-band: #eef2f5;
-  --ink: #0f1419;
-  --muted: #5c6b7a;
-  --accent: #0d6e6e;
-  --accent-hover: #0a5757;
-  --accent-soft: color-mix(in srgb, var(--accent) 6%, transparent);
-  --border: color-mix(in srgb, var(--ink) 10%, transparent);
-  --max: 68rem;
-  --prose: 38rem;
-  --nav-h: 3rem;
-  --tech-longread-rna: #0b9b8a;
-  --tech-fragmentomics: #1d4e89;
-  --tech-genomics: #b44d6a;
-  --tech-longread-cfdna: #8a5a2b;
-  --tech-other: #7a8490;
-  --font-display: 'Source Serif 4', 'Source Serif Pro', Georgia, serif;
-  --font-body: 'IBM Plex Sans', 'Helvetica Neue', sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Code', monospace;
+  /* Signal 2027 palette (shared with the CV, cover letter and references) */
+  --ink: #062023;
+  --ink-2: #0b2f33;
+  --paper: #f1f4ee;
+  --card: #fbfcf9;
+  --text: #183235;
+  --body: #243d40;
+  --muted: #566e70;
+  --teal: #136067;
+  --lumen: #2447c9;
+  --aqua: #85ced1;
+  --mist-4: #d9efee;
+  --line: #c7d4d0;
+  --divider: #3d5d5d;
+
+  /* Semantic tokens used across the site */
+  --surface: var(--paper);
+  --surface-band: #e8eee9;
+  --accent: var(--teal);
+  --accent-hover: var(--ink-2);
+  --accent-soft: color-mix(in srgb, var(--accent) 7%, transparent);
+  --border: var(--line);
+  --max: 72rem;
+  --prose: 40rem;
+  --nav-h: 3.25rem;
+  --tech-longread-rna: #136067;
+  --tech-fragmentomics: #2447c9;
+  --tech-genomics: #4a7c7e;
+  --tech-longread-cfdna: #3d5d5d;
+  --tech-other: #8aa0a0;
+  --font-display: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --font-body: 'Geist', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, 'Cascadia Code', monospace;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -35,11 +49,22 @@ html {
 body {
   margin: 0;
   font-family: var(--font-body);
-  font-size: 1.05rem;
-  line-height: 1.65;
-  color: var(--ink);
+  font-size: 1.02rem;
+  line-height: 1.62;
+  color: var(--text);
   background: var(--surface);
+  font-synthesis-weight: none;
   -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  color: var(--ink);
 }
 
 img,
@@ -69,9 +94,8 @@ a:hover {
   z-index: 100;
   padding: 0.5rem 0.75rem;
   background: var(--ink);
-  color: var(--surface);
+  color: var(--paper);
   text-decoration: none;
-  border-radius: 0.25rem;
 }
 
 .skip-link:focus {
@@ -88,28 +112,33 @@ a:hover {
 }
 
 .section {
-  padding: clamp(3.25rem, 7vw, 5rem) 0;
+  padding: clamp(3.25rem, 7vw, 5.25rem) 0;
 }
 
 .section--band {
   background: var(--surface-band);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
 }
 
 .section__eyebrow {
-  margin: 0 0 0.4rem;
-  font-size: 0.78rem;
-  font-weight: 500;
+  margin: 0 0 0.6rem;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 600;
   letter-spacing: 0.04em;
-  color: var(--muted);
+  text-transform: uppercase;
+  color: var(--teal);
 }
 
 .section__title {
-  margin: 0 0 0.5rem;
+  margin: 0 0 0.65rem;
   font-family: var(--font-display);
-  font-size: clamp(1.5rem, 2.4vw, 1.75rem);
-  font-weight: 600;
-  line-height: 1.25;
-  letter-spacing: -0.02em;
+  font-size: clamp(1.9rem, 3.2vw, 2.5rem);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  color: var(--ink);
 }
 
 .section__lead {
@@ -123,12 +152,12 @@ a:hover {
   align-items: center;
   justify-content: center;
   gap: 0.4rem;
-  padding: 0.65rem 1.1rem;
+  padding: 0.62rem 1.05rem;
   font: inherit;
   font-weight: 600;
-  font-size: 0.95rem;
+  font-size: 0.92rem;
+  letter-spacing: 0.01em;
   text-decoration: none;
-  border-radius: 0.3rem;
   border: 1px solid transparent;
   cursor: pointer;
   transition: background 160ms var(--ease), color 160ms var(--ease),
@@ -136,12 +165,12 @@ a:hover {
 }
 
 .btn--primary {
-  background: var(--accent);
+  background: var(--ink);
   color: #fff;
 }
 
 .btn--primary:hover {
-  background: var(--accent-hover);
+  background: var(--teal);
   color: #fff;
 }
 
@@ -153,7 +182,7 @@ a:hover {
 
 .btn--ghost:hover {
   border-color: var(--ink);
-  color: var(--accent);
+  color: var(--teal);
 }
 
 .link-quiet {

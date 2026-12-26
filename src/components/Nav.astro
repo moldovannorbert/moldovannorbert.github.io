@@ -42,8 +42,8 @@ const links = [
     top: 0;
     z-index: 50;
     height: var(--nav-h);
-    background: var(--surface);
-    border-bottom: 1px solid var(--border);
+    background: var(--ink);
+    border-bottom: 1px solid var(--divider);
   }
 
   .nav__inner {
@@ -63,17 +63,17 @@ const links = [
 
   .nav__brand {
     font-family: var(--font-display);
-    font-size: clamp(0.78rem, 1.6vw, 0.95rem);
-    font-weight: 600;
-    color: var(--muted);
+    font-size: clamp(0.95rem, 1.8vw, 1.12rem);
+    font-weight: 400;
+    color: var(--paper);
     text-decoration: none;
-    letter-spacing: -0.01em;
+    letter-spacing: 0;
     min-width: 0;
     text-wrap: balance;
   }
 
   .nav__brand:hover {
-    color: var(--accent);
+    color: var(--aqua);
   }
 
   .nav__toggle {
@@ -83,9 +83,8 @@ const links = [
     font-weight: 600;
     padding: 0.35rem 0.6rem;
     background: transparent;
-    border: 1px solid var(--border);
-    border-radius: 0.3rem;
-    color: var(--ink);
+    border: 1px solid var(--divider);
+    color: var(--mist-4);
     cursor: pointer;
   }
 
@@ -97,15 +96,16 @@ const links = [
 
   .nav__link {
     position: relative;
-    font-size: 0.9rem;
+    font-size: 0.86rem;
     font-weight: 500;
-    color: var(--muted);
+    letter-spacing: 0.01em;
+    color: var(--mist-4);
     text-decoration: none;
   }
 
   .nav__link:hover,
   .nav__link.is-active {
-    color: var(--ink);
+    color: var(--aqua);
   }
 
   .nav__link.is-active::after {
@@ -114,8 +114,8 @@ const links = [
     left: 0;
     right: 0;
     bottom: -0.35rem;
-    height: 2px;
-    background: var(--accent);
+    height: 1.5px;
+    background: var(--aqua);
   }
 
   @media (max-width: 720px) {
@@ -133,8 +133,8 @@ const links = [
       align-items: stretch;
       gap: 0;
       padding: 0.5rem 1rem 1rem;
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
+      background: var(--ink);
+      border-bottom: 1px solid var(--divider);
     }
 
     .nav__links.is-open {
@@ -143,7 +143,7 @@ const links = [
 
     .nav__link {
       padding: 0.75rem 0;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--divider);
     }
 
     .nav__link.is-active::after {
